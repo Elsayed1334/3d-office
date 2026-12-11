@@ -50,19 +50,19 @@
     cv.width = 4; cv.height = 256;
     var x = cv.getContext('2d');
     var g = x.createLinearGradient(0, 0, 0, 256);
-    g.addColorStop(0, top); g.addColorStop(0.62, mid); g.addColorStop(1, bottom);
+    g.addColorStop(0, top); g.addColorStop(0.55, mid); g.addColorStop(1, bottom);
     x.fillStyle = g; x.fillRect(0, 0, 4, 256);
     var t = new T.CanvasTexture(cv);
     if ('colorSpace' in t && T.SRGBColorSpace) t.colorSpace = T.SRGBColorSpace;
     t.minFilter = T.LinearFilter; t.generateMipmaps = false;
     return t;
   }
-  var BG_DAY = bgTexture('#04170f', '#0d3a2c', '#1a5a43');
-  var BG_NIGHT = bgTexture('#02070c', '#07161f', '#0e2a3a');
+  var BG_DAY = bgTexture('#eef4f1', '#c3d7ce', '#2c5c4b');
+  var BG_NIGHT = bgTexture('#040b12', '#0a1f2b', '#123240');
 
   var scene = new T.Scene();
   scene.background = BG_DAY;
-  scene.fog = new T.Fog(0x0f3f2f, 42, 78);
+  scene.fog = new T.Fog(0xc3d7ce, 60, 110);
 
   var camera = new T.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.05, 200);
 
@@ -85,7 +85,7 @@
   function applyLight() {
     var night = state.light === 'night';
     scene.background = night ? BG_NIGHT : BG_DAY;
-    scene.fog.color.set(night ? 0x0b2534 : 0x0f3f2f);
+    scene.fog.color.set(night ? 0x0a1f2b : 0xc3d7ce);
     hemi.intensity = night ? 0.42 : 0.85;
     hemi.color.set(night ? 0x7fa6c9 : 0xffffff);
     sun.intensity = night ? 0.28 : 1.25;
