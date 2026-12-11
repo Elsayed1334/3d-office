@@ -548,8 +548,8 @@
     O.refs.people.forEach(function (p) {
       p.t += dt;
       var t = p.t * 0.35;
-      p.mesh.position.x = p.home.x + Math.sin(t) * 0.9;
-      p.mesh.position.z = p.home.z + Math.cos(t * 0.8) * 0.7;
+      p.mesh.position.x = p.home.x + Math.sin(t) * 0.6;
+      p.mesh.position.z = p.home.z + Math.cos(t * 0.8) * 0.45;
       p.mesh.rotation.y = Math.atan2(Math.cos(t) * 0.9, -Math.sin(t * 0.8) * 0.7);
       p.mesh.position.y = Math.abs(Math.sin(p.t * 6 + p.bob)) * 0.02;
     });
