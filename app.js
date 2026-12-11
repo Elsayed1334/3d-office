@@ -45,9 +45,24 @@
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.setClearColor(0x04140f, 1);
 
+  function bgTexture(top, mid, bottom) {
+    var cv = document.createElement('canvas');
+    cv.width = 4; cv.height = 256;
+    var x = cv.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, top); g.addColorStop(0.62, mid); g.addColorStop(1, bottom);
+    x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+    var t = new T.CanvasTexture(cv);
+    if ('colorSpace' in t && T.SRGBColorSpace) t.colorSpace = T.SRGBColorSpace;
+    t.minFilter = T.LinearFilter; t.generateMipmaps = false;
+    return t;
+  }
+  var BG_DAY = bgTexture('#04170f', '#0d3a2c', '#1a5a43');
+  var BG_NIGHT = bgTexture('#02070c', '#07161f', '#0e2a3a');
+
   var scene = new T.Scene();
-  scene.background = new T.Color(0x0d3a2c);
-  scene.fog = new T.Fog(0x0d3a2c, 40, 75);
+  scene.background = BG_DAY;
+  scene.fog = new T.Fog(0x0f3f2f, 42, 78);
 
   var camera = new T.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.05, 200);
 
@@ -69,8 +84,8 @@
   /* ---------------- إضاءة نهار/ليل ---------------- */
   function applyLight() {
     var night = state.light === 'night';
-    scene.background.set(night ? 0x061119 : 0x0d3a2c);
-    scene.fog.color.set(night ? 0x061119 : 0x0d3a2c);
+    scene.background = night ? BG_NIGHT : BG_DAY;
+    scene.fog.color.set(night ? 0x0b2534 : 0x0f3f2f);
     hemi.intensity = night ? 0.42 : 0.85;
     hemi.color.set(night ? 0x7fa6c9 : 0xffffff);
     sun.intensity = night ? 0.28 : 1.25;
