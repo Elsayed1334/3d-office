@@ -290,7 +290,7 @@
 
     // شباك على الحيطة اليمين
     var win = new T.Group();
-    win.position.set(hw - t / 2, 1.75, -1.2);
+    win.position.set(hw - t / 2 - 0.03, 1.75, -1.2);
     win.rotation.y = -Math.PI / 2;
     var pane = new T.Mesh(new T.PlaneGeometry(5.2, 2.0), new T.MeshBasicMaterial({ map: skyTexture() }));
     win.add(pane);
