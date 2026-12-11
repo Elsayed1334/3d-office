@@ -132,19 +132,29 @@
 
     var name = (state && state.name) || 'مكتب الأناقة';
     var hasLogo = logoImg && logoImg.complete && logoImg.naturalWidth > 0;
-    var boxW = hasLogo ? 300 : 0;
-    var cx = hasLogo ? (W + boxW) / 2 : W / 2;
+    var boxW = hasLogo ? 300 : 250;
+    var cx = hasLogo ? (W + boxW) / 2 : (W - 250) / 2 + 40;
 
     if (hasLogo) {
       var s = Math.min(220 / logoImg.width, 220 / logoImg.height);
       var w = logoImg.width * s, h = logoImg.height * s;
       x.drawImage(logoImg, 90 + (220 - w) / 2, (H - h) / 2, w, h);
+    } else {
+      // مونوجرام: دايرة فيها أول حرف من اسم المكتب
+      var rx = W - 150, ry = H / 2;
+      x.beginPath(); x.arc(rx, ry, 92, 0, 6.3);
+      x.strokeStyle = 'rgba(227,199,102,.9)'; x.lineWidth = 7; x.stroke();
+      x.fillStyle = 'rgba(227,199,102,.14)'; x.fill();
+      x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = '#ffd76a';
+      x.font = '800 108px system-ui,"Segoe UI",Cairo,Arial';
+      x.fillText((name.trim().charAt(0) || 'م'), rx, ry + 6);
     }
     x.direction = 'rtl';
     x.textAlign = 'center'; x.textBaseline = 'middle';
     var size = 132;
     x.font = '800 ' + size + 'px system-ui,"Segoe UI",Cairo,Arial';
-    while (x.measureText(name).width > (hasLogo ? W - 420 : W - 160) && size > 40) {
+    while (x.measureText(name).width > (W - 420) && size > 40) {
       size -= 6;
       x.font = '800 ' + size + 'px system-ui,"Segoe UI",Cairo,Arial';
     }
@@ -248,6 +258,17 @@
     scene.add(root);
     refs.root = root;
 
+    // أرضية خارجية + قاعدة للمبنى (عشان المشهد ميبقاش عايم)
+    var ground = new T.Mesh(new T.PlaneGeometry(80, 80), lam(0x0b3227));
+    ground.name = 'ground';
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.06;
+    ground.receiveShadow = !weak;
+    root.add(ground);
+    var plinth = box(ROOM.w + 0.7, 0.34, ROOM.d + 0.7, lam(0x143d30), 0, -0.17, 0);
+    plinth.name = 'plinth';
+    root.add(plinth);
+
     // أرضية
     refs.floorMat = M.floor;
     var floor = new T.Mesh(new T.PlaneGeometry(ROOM.w, ROOM.d), M.floor);
@@ -257,8 +278,8 @@
     refs.floor = floor;
 
     // سجادة وسط المكتب
-    var rug = new T.Mesh(new T.PlaneGeometry(4.6, 3.2), lam(0x6d2f4f));
-    rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.012, 0.4);
+    var rug = new T.Mesh(new T.PlaneGeometry(3.6, 2.5), lam(0x6d2f4f));
+    rug.rotation.x = -Math.PI / 2; rug.position.set(0.4, 0.012, 0.9);
     root.add(rug);
 
     // حوائط
@@ -359,7 +380,7 @@
       { id: 'chair', x: 4.9, z: -2.75, r: 0 },
       { id: 'meet', x: 4.6, z: 2.4, r: 0 },
       { id: 'sofa', x: -5.2, z: 2.6, r: Math.PI },
-      { id: 'recep', x: 0, z: 4.3, r: Math.PI },
+      { id: 'recep', x: -3.6, z: 4.4, r: Math.PI },
       { id: 'cab', x: -7.1, z: -1.0, r: Math.PI / 2 },
       { id: 'cab', x: -7.1, z: -2.1, r: Math.PI / 2 },
       { id: 'lamp', x: -6.9, z: 4.2, r: 0 },

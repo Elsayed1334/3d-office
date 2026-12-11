@@ -37,7 +37,10 @@
     } else {
       arRoot = O.refs.root.clone(true);
       arRoot.scale.setScalar(0.062);
-      arRoot.traverse(function (o) { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+      arRoot.traverse(function (o) {
+        if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; }
+        if (o.name === 'ground' || o.name === 'plinth') o.visible = false;
+      });
     }
     arRoot.position.set(0, 0, 0);
     arRoot.rotation.set(0, 0, 0);
@@ -68,7 +71,7 @@
     if (videoStream) { videoStream.getTracks().forEach(function (t) { t.stop(); }); videoStream = null; }
     var v = $('#cam'); v.srcObject = null; v.pause();
     if (R) { R.setClearColor(0x04140f, 1); R.xr.enabled = false; }
-    var s = mainScene(); if (s) { s.background = new T.Color(0x0a2a20); }
+    var s = mainScene(); if (s) { s.background = new T.Color(0x0d3a2c); }
   }
 
   function xrSupported() { return !!(xrOK && navigator.xr && navigator.xr.requestSession); }

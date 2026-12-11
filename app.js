@@ -46,8 +46,8 @@
   renderer.setClearColor(0x04140f, 1);
 
   var scene = new T.Scene();
-  scene.background = new T.Color(0x0a2a20);
-  scene.fog = new T.Fog(0x0a2a20, 34, 62);
+  scene.background = new T.Color(0x0d3a2c);
+  scene.fog = new T.Fog(0x0d3a2c, 40, 75);
 
   var camera = new T.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.05, 200);
 
@@ -69,8 +69,8 @@
   /* ---------------- إضاءة نهار/ليل ---------------- */
   function applyLight() {
     var night = state.light === 'night';
-    scene.background.set(night ? 0x050d12 : 0x0a2a20);
-    scene.fog.color.set(night ? 0x050d12 : 0x0a2a20);
+    scene.background.set(night ? 0x061119 : 0x0d3a2c);
+    scene.fog.color.set(night ? 0x061119 : 0x0d3a2c);
     hemi.intensity = night ? 0.42 : 0.85;
     hemi.color.set(night ? 0x7fa6c9 : 0xffffff);
     sun.intensity = night ? 0.28 : 1.25;
@@ -91,7 +91,7 @@
   /* ---------------- كاميرا: عرض من برّه + تمشّي جوه ---------------- */
   var mode = 'orbit';
   var orbit = { theta: -0.62, phi: 0.92, dist: 20.5, target: new T.Vector3(0, 1.2, 0) };
-  var walk = { pos: new T.Vector3(-2.7, EYE, 4.9), yaw: 2.79, pitch: -0.13, vel: new T.Vector3() };
+  var walk = { pos: new T.Vector3(0, EYE, 4.8), yaw: Math.PI, pitch: -0.05, vel: new T.Vector3() };
   var keys = {}, joy = { x: 0, y: 0, on: false };
 
   var _wv = new T.Vector3();
@@ -141,7 +141,7 @@
     if (O.refs.ceilLights) O.refs.ceilLights.forEach(function (l) { l.visible = (m === 'walk'); });
     var b = $('#modeBtn');
     if (m === 'walk') {
-      walk.pos.set(-2.7, EYE, 4.9); walk.yaw = 2.79; walk.pitch = -0.13; walk.vel.set(0, 0, 0);
+      walk.pos.set(0, EYE, 4.8); walk.yaw = Math.PI; walk.pitch = -0.05; walk.vel.set(0, 0, 0);
       b.innerHTML = '<span class="icon">🌐</span><span class="lbl">شوفه من برّه</span>';
       $('#joy').classList.add('on');
       hint('اسحب بإيدك عشان تبص حوالين · العصاية عشان تمشي' + (WEAK ? '' : ' · أو WASD'));
