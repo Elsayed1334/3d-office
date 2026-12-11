@@ -411,7 +411,7 @@
     var bodyGeo = new T.CylinderGeometry(0.17, 0.2, 0.62, 8);
     var headGeo = new T.SphereGeometry(0.15, 10, 8);
     var CH = [0x2f8f6d, 0x8f7f2f, 0x9c2f6d, 0x2a7f9c, 0x6d2f9c];
-    var spots = [[-4.9, -2.3], [0, -2.3], [4.9, -2.3], [3.0, 2.2], [-5.6, 0.4], [1.7, 0.4]];
+    var spots = [[-4.9, -2.3], [0, -2.3], [4.9, -2.3], [3.0, 2.2], [-5.6, 0.4], [2.5, -0.6]];
     spots.forEach(function (s, i) {
       var pg = new T.Group();
       var b = new T.Mesh(bodyGeo, lam(CH[i % CH.length])); b.position.y = 0.5; b.castShadow = !weak; pg.add(b);
