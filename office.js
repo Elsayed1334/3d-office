@@ -262,10 +262,10 @@
     var ground = new T.Mesh(new T.PlaneGeometry(80, 80), lam(0x0b3227));
     ground.name = 'ground';
     ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -0.06;
+    ground.position.y = -0.62;
     ground.receiveShadow = !weak;
     root.add(ground);
-    var plinth = box(ROOM.w + 0.7, 0.34, ROOM.d + 0.7, lam(0x143d30), 0, -0.17, 0);
+    var plinth = box(ROOM.w + 0.7, 0.62, ROOM.d + 0.7, lam(0x143d30), 0, -0.31, 0);
     plinth.name = 'plinth';
     root.add(plinth);
 
@@ -273,6 +273,7 @@
     refs.floorMat = M.floor;
     var floor = new T.Mesh(new T.PlaneGeometry(ROOM.w, ROOM.d), M.floor);
     floor.rotation.x = -Math.PI / 2;
+    floor.position.y = 0.005;
     floor.receiveShadow = !weak;
     root.add(floor);
     refs.floor = floor;
