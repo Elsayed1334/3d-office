@@ -326,11 +326,14 @@
     ceil.visible = false;
     root.add(ceil);
     refs.ceiling = ceil;
+    refs.ceilLights = [];
     [-3.6, 0, 3.6].forEach(function (x) {
       [-2.2, 2.6].forEach(function (z) {
-        var p = new T.Mesh(new T.BoxGeometry(2.0, 0.05, 0.42), new T.MeshBasicMaterial({ color: 0xffffff }));
-        p.position.set(x, ROOM.h - 0.04, z);
-        ceil.add(p);
+        var p = new T.Mesh(new T.BoxGeometry(2.0, 0.06, 0.42), new T.MeshBasicMaterial({ color: 0xffffff }));
+        p.position.set(x, ROOM.h - 0.05, z);
+        p.visible = false;
+        root.add(p);
+        refs.ceilLights.push(p);
       });
     });
 
