@@ -3,339 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مكتب ٣D — مشهد توضيحي</title>
+<title>مكتب ٣D — اعرض مكتبك للعميل</title>
 <meta name="theme-color" content="#04140f">
-<style>
-  :root{--gold:#e3c766;--gold2:#ffd76a;--copper:#b87333;--bg:#04140f;--card:rgba(14,70,54,.82)}
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;overflow:hidden;background:var(--bg);color:#f7f3e8;font-family:system-ui,"Segoe UI",Cairo,Arial,sans-serif}
-  #c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
-  .top{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;z-index:5;pointer-events:none}
-  .title{font-size:15px;font-weight:700;color:var(--gold2);text-shadow:0 2px 8px rgba(0,0,0,.9)}
-  .title small{display:block;font-size:10px;font-weight:400;color:#cfe0d5;opacity:.85}
-  .ctrls{display:flex;gap:6px;pointer-events:auto}
-  button{font-family:inherit;font-size:12px;font-weight:700;color:var(--gold2);background:rgba(4,20,15,.72);
-    border:2px solid var(--gold);border-radius:12px;padding:7px 11px;cursor:pointer}
-  button:active{background:rgba(227,199,102,.22)}
-  .bar{position:fixed;bottom:0;inset-inline:0;z-index:5;background:linear-gradient(180deg,rgba(4,20,15,.55),rgba(4,20,15,.92));
-    border-top:2px solid transparent;border-image:linear-gradient(90deg,#e3c766,#c9a227 45%,#b87333) 1;padding:10px 14px 14px}
-  .bar .lbl{font-size:10px;color:#cfe0d5;opacity:.8;margin-bottom:3px}
-  .bar .msg{font-size:13px;color:var(--gold2);font-weight:600;transition:opacity .35s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar .msg.fade{opacity:0}
-  .note{font-size:10px;color:#cfe0d5;opacity:.7;margin-top:5px}
-  .warn{position:fixed;top:56px;inset-inline:12px;z-index:6;background:rgba(140,98,57,.92);border:2px solid var(--gold);
-    border-radius:12px;padding:8px 11px;font-size:11.5px;line-height:1.6;display:none}
-  .warn.on{display:block}
-</style>
+<meta name="description" content="مكتب ثلاثي الأبعاد: تمشّي جوه المكتب، تغيير الألوان واللوجو، أسعار الأثاث، ولينك جاهز لكل عميل.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
+<video id="cam" playsinline muted></video>
 <canvas id="c"></canvas>
 
-<div class="top">
-  <div class="title">مكتب الفريق — مشهد ٣D<small>عرض توضيحي للشكل، مش بث لشغل حقيقي</small></div>
-  <div class="ctrls">
-    <button id="zoomIn" aria-label="تكبير">＋</button>
-    <button id="zoomOut" aria-label="تصغير">－</button>
-    <button id="sound" aria-label="صوت">🔇 صوت</button>
+<div class="topbar">
+  <div class="brand">
+    <h1 id="shopName">مكتب الأناقة</h1>
+    <p id="shopTag">اعرض المكتب للعميل — من برّه أو من جوّه</p>
   </div>
 </div>
 
-<div class="warn" id="warn">جهازك ممكن يشغّل المشهد ببطء. المشهد بيقلل التفاصيل تلقائيًا على الأجهزة الضعيفة.</div>
+<nav class="actions" aria-label="أدوات">
+    <button class="btn" id="modeBtn"><span class="icon">🚶</span><span class="lbl">ادخل جوه</span></button>
+    <button class="btn" id="custBtn"><span class="icon">🎨</span><span class="lbl">تخصيص</span></button>
+    <button class="btn" id="prodBtn"><span class="icon">🛋️</span><span class="lbl">المنتجات</span></button>
+    <button class="btn" id="arBtn"><span class="icon">📱</span><span class="lbl">AR</span></button>
+    <button class="btn primary" id="shareBtn"><span class="icon">🔗</span><span class="lbl">لينك العميل</span></button>
+</nav>
 
-<div class="bar">
-  <div class="lbl">آخر نشاط للفريق</div>
-  <div class="msg" id="msg">الفريق بيتحرك بين المحطات…</div>
-  <div class="note">مشهد تخيّلي: الشخصيات والأسماء للعرض فقط، ومفيش أي بيانات عمل حقيقية.</div>
+<div class="warn" id="warn">المشهد بيتقلل تفاصيله تلقائيًا على الأجهزة الضعيفة.</div>
+
+<div class="joy" id="joy"><div class="knob" id="knob"></div></div>
+<div class="hintbar" id="hint"></div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- ============ تخصيص ============ -->
+<section class="sheet" id="sheetCust" aria-label="تخصيص المكتب">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2>تخصيص المكتب</h2>
+  <p class="sub">كل تغيير بيظهر فورًا على المشهد، وبيتحفظ على جهازك.</p>
+
+  <div class="field">
+    <label for="inName">اسم المكتب</label>
+    <input type="text" id="inName" maxlength="28" placeholder="مكتب الأناقة">
+  </div>
+
+  <div class="field">
+    <label>لون الحوائط</label>
+    <div class="swatches" id="wallSw"></div>
+  </div>
+
+  <div class="field">
+    <label>الأرضية</label>
+    <div class="seg" id="floorSeg">
+      <button data-ft="wood">خشب</button>
+      <button data-ft="tile">سيراميك</button>
+      <button data-ft="carpet">سجاد</button>
+    </div>
+    <div class="swatches" id="floorSw" style="margin-top:8px"></div>
+  </div>
+
+  <div class="field">
+    <label>لون الأثاث</label>
+    <div class="swatches" id="woodSw"></div>
+  </div>
+
+  <div class="field">
+    <label>لون المعدن (الأرجل والمقابض)</label>
+    <div class="swatches" id="metalSw"></div>
+  </div>
+
+  <div class="field">
+    <label>الإضاءة</label>
+    <div class="seg" id="lightSeg">
+      <button data-lt="day">☀️ نهار</button>
+      <button data-lt="night">🌙 ليل</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>لوجو المكتب (بيظهر على الحيطة)</label>
+    <div class="file">
+      <label class="btn" for="inLogo">📷 ارفع اللوجو</label>
+      <input type="file" id="inLogo" accept="image/*">
+      <img class="thumb" id="logoPrev" alt="">
+      <button class="btn ghost" id="logoDel" style="display:none">امسح</button>
+    </div>
+    <div class="hint">أفضل نتيجة: صورة مربّعة أو عريضة بخلفية شفافة (PNG). بنصغّرها تلقائيًا عشان الصفحة تفضل سريعة.</div>
+  </div>
+
+  <div class="hr"></div>
+  <button class="btn wide" id="resetBtn">↺ استعادة الشكل الافتراضي</button>
+</section>
+
+<!-- ============ منتج ============ -->
+<section class="sheet" id="sheetProd" aria-label="تفاصيل القطعة">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <div class="row" style="gap:12px;align-items:flex-start">
+    <img id="pImg" alt="" style="width:96px;height:96px;border-radius:12px;object-fit:contain;background:rgba(255,255,255,.04)">
+    <div style="flex:1;min-width:0">
+      <h2 id="pName">—</h2>
+      <p class="sub" id="pCat" style="margin:2px 0 0">—</p>
+    </div>
+  </div>
+  <div class="price"><b id="pPrice">—</b><span>ريال</span></div>
+  <div class="specs">
+    <div class="spec"><span>المقاس</span><b id="pSize">—</b></div>
+    <div class="spec"><span>الخامة</span><b id="pMat">—</b></div>
+  </div>
+  <p class="sub" id="pDesc" style="margin:0 0 12px">—</p>
+  <button class="btn wide primary" id="pAr">📱 شوف القطعة في مكانك (AR)</button>
+  <div class="hint">السعر والمقاسات توضيحية للعرض — تتغيّر من بيانات المنتجات.</div>
+</section>
+
+<!-- ============ قائمة المنتجات ============ -->
+<section class="sheet" id="sheetList" aria-label="المنتجات">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2>كل القطع في المكتب</h2>
+  <p class="sub">دوس على أي قطعة في المشهد أو من القايمة، وتشوف المقاس والخامة والسعر.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============ لينك العميل ============ -->
+<section class="sheet" id="sheetShare" aria-label="لينك العميل">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2>لينك جاهز للعميل</h2>
+  <p class="sub">اللينك بيفتح نفس الشكل اللي ظبطته: الاسم، الألوان، والأرضية — واللوجو كمان لو حجمه مناسب. من غير سيرفر ومن غير حساب.</p>
+  <div class="field">
+    <label for="inClient">اسم العميل (للحفظ عندك)</label>
+    <input type="text" id="inClient" maxlength="30" placeholder="مثال: شركة النخيل">
+  </div>
+  <div class="field">
+    <label for="shareLink">اللينك</label>
+    <textarea id="shareLink" rows="3" readonly></textarea>
+  </div>
+  <div class="row" style="gap:8px">
+    <button class="btn wide" id="copyBtn">📋 نسخ</button>
+    <button class="btn wide" id="waBtn">💬 واتساب</button>
+  </div>
+  <button class="btn wide primary" id="saveClient" style="margin-top:8px">💾 احفظ النسخة عندي</button>
+  <div class="hr"></div>
+  <label class="sub" style="display:block;margin-bottom:8px">النسخ المحفوظة</label>
+  <div class="list" id="clientsList"></div>
+</section>
+
+<!-- ============ AR ============ -->
+<section class="sheet" id="sheetAR" aria-label="الواقع المعزز">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2>شوف المكتب في مكانك</h2>
+  <p class="sub" id="arSub">—</p>
+  <button class="btn wide primary" id="arStart">📱 ابدأ الكاميرا</button>
+  <div class="hint" id="arHint">—</div>
+</section>
+
+<div id="arui">
+  <div class="tip" id="arTip">حرّك الموبايل لحد ما تظهر الدايرة على الأرض، وبعدين دوس في أي مكان عشان تحط المكتب.</div>
+  <div class="scale" id="arScale"><input type="range" id="arRange" min="3" max="20" value="7"></div>
+  <button class="btn primary exit" id="arExit">✕ اقفل</button>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script src="three.min.js"></script>
-<script>
-(function(){
-  'use strict';
-  var WEAK = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-  if (WEAK) document.getElementById('warn').classList.add('on');
-
-  var canvas = document.getElementById('c');
-  var renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: !WEAK, powerPreference: 'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, WEAK ? 1 : 1.5));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = !WEAK;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-  var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b3d2e);
-  scene.fog = new THREE.Fog(0x0b3d2e, 26, 46);
-
-  var camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 120);
-
-  // ---------- إضاءة نهار/ليل ----------
-  var hemi = new THREE.HemisphereLight(0xdfe9e0, 0x0a1f18, 0.85);
-  scene.add(hemi);
-  var sun = new THREE.DirectionalLight(0xfff1cf, 1.15);
-  sun.position.set(9, 14, 7);
-  if (!WEAK) {
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
-    sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
-    sun.shadow.bias = -0.0008;
-  }
-  scene.add(sun);
-  var DAY = {bg: 0x0b3d2e, hemiSky: 0xdfe9e0, hemiGround: 0x0a1f18, hemiI: 0.85, sun: 0xfff1cf, sunI: 1.15, sunY: 14};
-  var NIGHT = {bg: 0x04140f, hemiSky: 0x2a4a55, hemiGround: 0x03100c, hemiI: 0.35, sun: 0x9fc4e8, sunI: 0.35, sunY: 10};
-  var isDay = true;
-
-  // ---------- الأرضية ----------
-  var floorMat = new THREE.MeshLambertMaterial({color: 0x14543f});
-  var floor = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), floorMat);
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = !WEAK;
-  scene.add(floor);
-  var grid = new THREE.GridHelper(44, 22, 0xc9a227, 0x0f4735);
-  grid.material.opacity = 0.28;
-  grid.material.transparent = true;
-  grid.position.y = 0.01;
-  scene.add(grid);
-
-  // ---------- لافتة نصية (كانفس صغير) ----------
-  function signTexture(text) {
-    var cv = document.createElement('canvas');
-    cv.width = 256; cv.height = 96;
-    var x = cv.getContext('2d');
-    x.fillStyle = '#0b3d2e'; x.fillRect(0, 0, 256, 96);
-    x.strokeStyle = '#e3c766'; x.lineWidth = 6; x.strokeRect(5, 5, 246, 86);
-    x.fillStyle = '#ffd76a'; x.font = 'bold 40px system-ui, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText(text, 128, 50);
-    var t = new THREE.CanvasTexture(cv);
-    t.anisotropy = 1;
-    return t;
-  }
-
-  // ---------- محطات العمل ----------
-  var STATIONS = [
-    {name: 'تصميم', x: -6.2, z: -3.4, color: 0x2f8f6d},
-    {name: 'برمجة', x: -2.1, z: -3.4, color: 0x2a7f9c},
-    {name: 'محتوى', x: 2.1, z: -3.4, color: 0x8f7f2f},
-    {name: 'نشر', x: 6.2, z: -3.4, color: 0x8f5a2f},
-    {name: 'تسويق', x: -6.2, z: 3.2, color: 0x9c2f6d},
-    {name: 'مراجعة', x: 0, z: 3.2, color: 0x6d2f9c},
-    {name: 'دعم', x: 6.2, z: 3.2, color: 0x2f9c8f}
-  ];
-
-  var deskGeo = new THREE.BoxGeometry(2.2, 0.14, 1.1);
-  var legGeo = new THREE.BoxGeometry(0.12, 0.72, 0.12);
-  var screenGeo = new THREE.BoxGeometry(0.9, 0.55, 0.06);
-  var deskMat = new THREE.MeshLambertMaterial({color: 0x14543f});
-  var legMat = new THREE.MeshLambertMaterial({color: 0xb87333});
-  var screenMat = new THREE.MeshLambertMaterial({color: 0x0a2b22});
-
-  STATIONS.forEach(function (s) {
-    var g = new THREE.Group();
-    g.position.set(s.x, 0, s.z);
-
-    var top = new THREE.Mesh(deskGeo, deskMat);
-    top.position.y = 0.78;
-    top.castShadow = !WEAK; top.receiveShadow = !WEAK;
-    g.add(top);
-
-    [[-0.95, -0.4], [0.95, -0.4], [-0.95, 0.4], [0.95, 0.4]].forEach(function (p) {
-      var leg = new THREE.Mesh(legGeo, legMat);
-      leg.position.set(p[0], 0.36, p[1]);
-      g.add(leg);
-    });
-
-    var screen = new THREE.Mesh(screenGeo, screenMat);
-    screen.position.set(0, 1.1, -0.25);
-    g.add(screen);
-
-    var sign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.56), new THREE.MeshBasicMaterial({map: signTexture(s.name)}));
-    sign.position.set(0, 1.62, -0.25);
-    g.add(sign);
-
-    var post = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 0.06), legMat);
-    post.position.set(0, 1.31, -0.25);
-    g.add(post);
-
-    s.group = g;
-    scene.add(g);
-  });
-
-  // ---------- الشخصيات ----------
-  var bodyGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.62, 8);
-  var headGeo = new THREE.SphereGeometry(0.15, 10, 8);
-  var CH_COLORS = [0x2f8f6d, 0x8f7f2f, 0x9c2f6d, 0x2a7f9c, 0x6d2f9c, 0xb87333, 0x2f9c8f];
-
-  var people = [];
-  STATIONS.forEach(function (s, i) {
-    var g = new THREE.Group();
-    var body = new THREE.Mesh(bodyGeo, new THREE.MeshLambertMaterial({color: CH_COLORS[i % CH_COLORS.length]}));
-    body.position.y = 0.5;
-    body.castShadow = !WEAK;
-    g.add(body);
-    var head = new THREE.Mesh(headGeo, new THREE.MeshLambertMaterial({color: 0xf0d9b5}));
-    head.position.y = 0.95;
-    g.add(head);
-    var seat = new THREE.Vector3(s.x, 0, s.z + 0.95);
-    g.position.copy(seat);
-    scene.add(g);
-    people.push({
-      mesh: g, seat: seat, station: s,
-      target: seat.clone(), phase: 'sit', timer: 2 + Math.random() * 6,
-      speed: 1.5 + Math.random() * 0.5, bob: Math.random() * 6.28
-    });
-  });
-
-  function pickTarget(p) {
-    // حركة طبيعية: بين المحطات، مع تفضيل محطة قريبة
-    var others = STATIONS.filter(function (s) { return s !== p.station; });
-    var s = others[Math.floor(Math.random() * others.length)];
-    p.station = s;
-    return new THREE.Vector3(s.x + (Math.random() - 0.5) * 0.5, 0, s.z + 0.95);
-  }
-
-  // ---------- كاميرا: عرض عام + سحب/زوم ----------
-  var cam = {theta: -0.65, phi: 0.92, dist: 19, target: new THREE.Vector3(0, 1.1, 0)};
-  function updateCamera() {
-    cam.phi = Math.max(0.35, Math.min(1.35, cam.phi));
-    cam.dist = Math.max(9, Math.min(34, cam.dist));
-    camera.position.set(
-      cam.target.x + cam.dist * Math.sin(cam.phi) * Math.sin(cam.theta),
-      cam.target.y + cam.dist * Math.cos(cam.phi),
-      cam.target.z + cam.dist * Math.sin(cam.phi) * Math.cos(cam.theta)
-    );
-    camera.lookAt(cam.target);
-  }
-  updateCamera();
-
-  var drag = null;
-  canvas.addEventListener('pointerdown', function (e) { drag = {x: e.clientX, y: e.clientY}; });
-  canvas.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    cam.theta -= (e.clientX - drag.x) * 0.006;
-    cam.phi -= (e.clientY - drag.y) * 0.004;
-    drag.x = e.clientX; drag.y = e.clientY;
-    updateCamera();
-  });
-  canvas.addEventListener('pointerup', function () { drag = null; });
-  canvas.addEventListener('pointercancel', function () { drag = null; });
-
-  var pinch = null;
-  canvas.addEventListener('touchmove', function (e) {
-    if (e.touches.length === 2) {
-      var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      if (pinch) { cam.dist -= (d - pinch) * 0.03; updateCamera(); }
-      pinch = d;
-      drag = null;
-    }
-  }, {passive: true});
-  canvas.addEventListener('touchend', function () { pinch = null; });
-  canvas.addEventListener('wheel', function (e) {
-    cam.dist += e.deltaY * 0.012; updateCamera(); e.preventDefault();
-  }, {passive: false});
-
-  document.getElementById('zoomIn').onclick = function () { cam.dist -= 2.5; updateCamera(); };
-  document.getElementById('zoomOut').onclick = function () { cam.dist += 2.5; updateCamera(); };
-
-  // ---------- نهار/ليل ----------
-  var dayBtn = document.createElement('button');
-  dayBtn.textContent = '🌙 ليل';
-  dayBtn.id = 'dayNight';
-  document.querySelector('.ctrls').appendChild(dayBtn);
-  dayBtn.onclick = function () {
-    isDay = !isDay;
-    var p = isDay ? DAY : NIGHT;
-    scene.background = new THREE.Color(p.bg);
-    scene.fog.color = new THREE.Color(p.bg);
-    hemi.color.setHex(p.hemiSky);
-    hemi.groundColor.setHex(p.hemiGround);
-    hemi.intensity = p.hemiI;
-    sun.color.setHex(p.sun);
-    sun.intensity = p.sunI;
-    sun.position.y = p.sunY;
-    dayBtn.textContent = isDay ? '🌙 ليل' : '☀️ نهار';
-  };
-
-  // ---------- صوت (نغمة هادية اختيارية) ----------
-  var actx = null, gain = null, soundOn = false;
-  var sBtn = document.getElementById('sound');
-  sBtn.onclick = function () {
-    if (!soundOn) {
-      try {
-        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-        gain = actx.createGain();
-        gain.gain.value = 0.02;
-        gain.connect(actx.destination);
-        [220, 330].forEach(function (f) {
-          var o = actx.createOscillator();
-          o.type = 'sine'; o.frequency.value = f;
-          o.connect(gain); o.start();
-        });
-        soundOn = true; sBtn.textContent = '🔊 صوت';
-      } catch (err) { sBtn.textContent = '🔇 صوت'; }
-    } else {
-      try { if (gain) gain.gain.value = 0; if (actx) actx.suspend(); } catch (err) {}
-      soundOn = false; sBtn.textContent = '🔇 صوت';
-    }
-  };
-
-  // ---------- شريط النشاط ----------
-  var MSGS = [
-    'محطة التصميم: مراجعة شكل الصفحة الرئيسية',
-    'محطة البرمجة: اختبار سريع على الموبايل',
-    'محطة المحتوى: صياغة نص تعريفي قصير',
-    'محطة النشر: تحديث نسخة على الاستضافة',
-    'محطة التسويق: تجهيز منشور تعريفي',
-    'محطة المراجعة: تدقيق قبل النشر',
-    'محطة الدعم: الرد على أسئلة المستخدمين'
-  ];
-  var msgEl = document.getElementById('msg'), mi = 0;
-  setInterval(function () {
-    msgEl.classList.add('fade');
-    setTimeout(function () { mi = (mi + 1) % MSGS.length; msgEl.textContent = MSGS[mi]; msgEl.classList.remove('fade'); }, 380);
-  }, 5200);
-
-  // ---------- الحركة ----------
-  var clock = new THREE.Clock();
-  function tick() {
-    var dt = Math.min(clock.getDelta(), 0.05);
-    var t = clock.elapsedTime;
-
-    people.forEach(function (p) {
-      if (p.phase === 'sit') {
-        p.timer -= dt;
-        p.mesh.position.y = Math.sin(t * 1.6 + p.bob) * 0.012;
-        if (p.timer <= 0) {
-          p.target = pickTarget(p);
-          p.phase = 'walk';
-        }
-      } else {
-        var dir = new THREE.Vector3().subVectors(p.target, p.mesh.position);
-        dir.y = 0;
-        var dist = dir.length();
-        if (dist < 0.06) {
-          p.phase = 'sit';
-          p.timer = 3 + Math.random() * 7;
-          p.mesh.position.y = 0;
-        } else {
-          dir.normalize();
-          p.mesh.position.addScaledVector(dir, p.speed * dt);
-          p.mesh.position.y = Math.abs(Math.sin(t * 7 + p.bob)) * 0.05;
-          p.mesh.rotation.y = Math.atan2(dir.x, dir.z);
-        }
-      }
-    });
-
-    renderer.render(scene, camera);
-    requestAnimationFrame(tick);
-  }
-  tick();
-
-  window.addEventListener('resize', function () {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-})();
-</script>
+<script src="office.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script src="ar.js?v=5"></script>
 </body>
 </html>
