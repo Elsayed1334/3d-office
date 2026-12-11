@@ -148,7 +148,8 @@
       x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.fillStyle = '#ffd76a';
       x.font = '800 108px system-ui,"Segoe UI",Cairo,Arial';
-      x.fillText((name.trim().charAt(0) || 'م'), rx, ry + 6);
+      var mm = name.trim().match(/[\p{L}\p{N}]/u);
+      x.fillText(mm ? mm[0] : 'م', rx, ry + 6);
     }
     x.direction = 'rtl';
     x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -280,8 +281,8 @@
     refs.floor = floor;
 
     // سجادة وسط المكتب
-    var rug = new T.Mesh(new T.PlaneGeometry(3.6, 2.5), lam(0x6d2f4f));
-    rug.rotation.x = -Math.PI / 2; rug.position.set(0.4, 0.012, 0.9);
+    var rug = new T.Mesh(new T.PlaneGeometry(2.9, 2.1), lam(0x6d2f4f));
+    rug.rotation.x = -Math.PI / 2; rug.position.set(0.6, 0.012, -0.1);
     root.add(rug);
 
     // حوائط
