@@ -42,6 +42,10 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .actions .btn:active{background:rgba(227,199,102,.16)}
 .actions .btn.primary{background:linear-gradient(180deg,#e9cf74,#c9a227);color:#20180a;border:0}
 body.arin .actions{display:none}
+@media(min-width:720px){
+  .actions{justify-content:center;gap:8px;padding-inline:16px}
+  .actions .btn{flex:0 0 112px}
+}
 
 /* ---------- drawers / sheets ---------- */
 .scrim{position:fixed;inset:0;z-index:24;background:rgba(2,10,7,.55);opacity:0;pointer-events:none;

@@ -106,10 +106,9 @@
     var g = x.createLinearGradient(0, 0, 0, 256);
     g.addColorStop(0, '#8fc4ee'); g.addColorStop(0.55, '#cfe6f7'); g.addColorStop(1, '#eef4e4');
     x.fillStyle = g; x.fillRect(0, 0, 64, 256);
-    x.fillStyle = 'rgba(255,255,255,.55)';
-    [[12, 62, 18], [40, 92, 13], [22, 128, 20]].forEach(function (c) {
-      x.beginPath(); x.ellipse(c[0], c[1], c[2], c[2] * 0.6, 0, 0, 6.3); x.fill();
-    });
+    var sun2 = x.createRadialGradient(46, 40, 2, 46, 40, 40);
+    sun2.addColorStop(0, 'rgba(255,250,220,.95)'); sun2.addColorStop(1, 'rgba(255,250,220,0)');
+    x.fillStyle = sun2; x.fillRect(0, 0, 64, 120);
     return srgb(new T.CanvasTexture(cv));
   }
 
@@ -318,15 +317,10 @@
     }
     wallArt(-3.9, 1.0, 0.72, 0x2f5f7a);
     wallArt(3.9, 1.0, 0.72, 0x8f5a2f);
-    var clock = new T.Mesh(new T.CircleGeometry(0.26, 24), new T.MeshBasicMaterial({ color: 0xf4f6f9 }));
-    clock.position.set(0, 2.75, -hd + t / 2 + 0.04);
-    root.add(clock);
-    var hand = box(0.03, 0.2, 0.01, M.dark, 0, 2.81, -hd + t / 2 + 0.06);
-    root.add(hand);
 
     // سقف (بيظهر في وضع التمشّي بس)
     var ceil = new T.Mesh(new T.PlaneGeometry(ROOM.w, ROOM.d),
-      new T.MeshBasicMaterial({ color: 0xcfcbc0, side: T.DoubleSide }));
+      new T.MeshBasicMaterial({ color: 0xc6c2b6, side: T.DoubleSide }));
     ceil.rotation.x = Math.PI / 2;
     ceil.position.y = ROOM.h;
     ceil.visible = false;
@@ -334,7 +328,7 @@
     refs.ceiling = ceil;
     [-3.6, 0, 3.6].forEach(function (x) {
       [-2.2, 2.6].forEach(function (z) {
-        var p = new T.Mesh(new T.BoxGeometry(2.0, 0.05, 0.42), new T.MeshBasicMaterial({ color: 0xfff6dd }));
+        var p = new T.Mesh(new T.BoxGeometry(2.0, 0.05, 0.42), new T.MeshBasicMaterial({ color: 0xffffff }));
         p.position.set(x, ROOM.h - 0.04, z);
         ceil.add(p);
       });
