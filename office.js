@@ -106,10 +106,12 @@
     var g = x.createLinearGradient(0, 0, 0, 256);
     g.addColorStop(0, '#8fc4ee'); g.addColorStop(0.55, '#cfe6f7'); g.addColorStop(1, '#eef4e4');
     x.fillStyle = g; x.fillRect(0, 0, 64, 256);
-    var sun2 = x.createRadialGradient(46, 40, 2, 46, 40, 40);
-    sun2.addColorStop(0, 'rgba(255,250,220,.95)'); sun2.addColorStop(1, 'rgba(255,250,220,0)');
-    x.fillStyle = sun2; x.fillRect(0, 0, 64, 120);
-    return srgb(new T.CanvasTexture(cv));
+    x.fillStyle = 'rgba(255,252,235,.75)';
+    x.beginPath(); x.arc(48, 46, 11, 0, 6.3); x.fill();
+    var t = new T.CanvasTexture(cv);
+    t.minFilter = T.LinearFilter;
+    t.generateMipmaps = false;
+    return srgb(t);
   }
 
   /* ---------------- لافتة الاسم واللوجو ---------------- */
