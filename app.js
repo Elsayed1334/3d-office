@@ -62,7 +62,7 @@
 
   var scene = new T.Scene();
   scene.background = BG_DAY;
-  scene.fog = new T.Fog(0xc3d7ce, 60, 110);
+  scene.fog = new T.Fog(0xc3d7ce, 14, 38);
 
   var camera = new T.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.05, 200);
 
@@ -91,6 +91,7 @@
     sun.intensity = night ? 0.28 : 1.25;
     sun.color.set(night ? 0x9fc4e8 : 0xfff2d6);
     fill.intensity = night ? 0.5 : 0.35;
+    if (O.refs.groundMat) O.refs.groundMat.color.set(night ? 0x2b3f3a : 0xa8c0b5);
   }
 
   /* ---------------- تطبيق الحالة ---------------- */

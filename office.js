@@ -259,13 +259,14 @@
     refs.root = root;
 
     // أرضية خارجية + قاعدة للمبنى (عشان المشهد ميبقاش عايم)
-    var ground = new T.Mesh(new T.PlaneGeometry(80, 80), lam(0x0b3227));
+    var ground = new T.Mesh(new T.PlaneGeometry(60, 60), lam(0xa8c0b5));
     ground.name = 'ground';
+    refs.groundMat = ground.material;
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.62;
     ground.receiveShadow = !weak;
     root.add(ground);
-    var plinth = box(ROOM.w + 0.7, 0.62, ROOM.d + 0.7, lam(0x143d30), 0, -0.31, 0);
+    var plinth = box(ROOM.w + 0.7, 0.62, ROOM.d + 0.7, lam(0x2f5c4c), 0, -0.31, 0);
     plinth.name = 'plinth';
     root.add(plinth);
 
