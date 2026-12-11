@@ -91,8 +91,18 @@
   /* ---------------- كاميرا: عرض من برّه + تمشّي جوه ---------------- */
   var mode = 'orbit';
   var orbit = { theta: -0.62, phi: 0.92, dist: 20.5, target: new T.Vector3(0, 1.2, 0) };
-  var walk = { pos: new T.Vector3(0, EYE, 4.6), yaw: Math.PI, pitch: -0.15, vel: new T.Vector3() };
+  var walk = { pos: new T.Vector3(-2.7, EYE, 4.9), yaw: 2.79, pitch: -0.13, vel: new T.Vector3() };
   var keys = {}, joy = { x: 0, y: 0, on: false };
+
+  var _wv = new T.Vector3();
+  function updateWalls() {
+    if (!O.refs.wallGroups) return;
+    O.refs.wallGroups.forEach(function (g) {
+      var d = _wv.copy(camera.position).sub(g.c).dot(g.n);
+      var vis = d <= 0.05;
+      g.meshes.forEach(function (m) { m.visible = vis; });
+    });
+  }
 
   function orbitCam() {
     orbit.phi = Math.max(0.30, Math.min(1.30, orbit.phi));
@@ -103,6 +113,7 @@
       orbit.target.z + orbit.dist * Math.sin(orbit.phi) * Math.cos(orbit.theta)
     );
     camera.lookAt(orbit.target);
+    updateWalls();
   }
   function walkCam() {
     walk.pitch = Math.max(-1.1, Math.min(1.05, walk.pitch));
@@ -110,6 +121,7 @@
     var dir = new T.Vector3(Math.sin(walk.yaw) * cp, Math.sin(walk.pitch), Math.cos(walk.yaw) * cp);
     camera.position.copy(walk.pos);
     camera.lookAt(walk.pos.x + dir.x, walk.pos.y + dir.y, walk.pos.z + dir.z);
+    updateWalls();
   }
 
   function collide(p) {
@@ -129,7 +141,7 @@
     if (O.refs.ceilLights) O.refs.ceilLights.forEach(function (l) { l.visible = (m === 'walk'); });
     var b = $('#modeBtn');
     if (m === 'walk') {
-      walk.pos.set(0, EYE, 4.6); walk.yaw = Math.PI; walk.pitch = -0.15; walk.vel.set(0, 0, 0);
+      walk.pos.set(-2.7, EYE, 4.9); walk.yaw = 2.79; walk.pitch = -0.13; walk.vel.set(0, 0, 0);
       b.innerHTML = '<span class="icon">🌐</span><span class="lbl">شوفه من برّه</span>';
       $('#joy').classList.add('on');
       hint('اسحب بإيدك عشان تبص حوالين · العصاية عشان تمشي' + (WEAK ? '' : ' · أو WASD'));

@@ -273,15 +273,25 @@
     refs.walls = [back, left, right];
 
     // واجهة بفتحة باب في النص
-    var segW = (ROOM.w - 5) / 2;
+    var segW = (ROOM.w - 5) / 2, frontSegs = [];
     [-1, 1].forEach(function (s) {
       var seg = new T.Mesh(new T.BoxGeometry(segW, H, t), M.wall);
       seg.position.set(s * (5 / 2 + segW / 2), H / 2, hd);
       seg.receiveShadow = true; root.add(seg); refs.walls.push(seg);
+      frontSegs.push(seg);
     });
     // عتب علوي فوق الباب
     var lintel = new T.Mesh(new T.BoxGeometry(5, H - 2.4, t), M.wall);
     lintel.position.set(0, 2.4 + (H - 2.4) / 2, hd); root.add(lintel); refs.walls.push(lintel);
+    frontSegs.push(lintel);
+
+    // مجموعات الحوائط + اتجاهها للخارج (بنخفي الحيطة اللي بين الكاميرا والمكتب)
+    refs.wallGroups = [
+      { meshes: [back], n: new T.Vector3(0, 0, -1), c: new T.Vector3(0, 0, -hd) },
+      { meshes: [left], n: new T.Vector3(-1, 0, 0), c: new T.Vector3(-hw, 0, 0) },
+      { meshes: [right], n: new T.Vector3(1, 0, 0), c: new T.Vector3(hw, 0, 0) },
+      { meshes: frontSegs, n: new T.Vector3(0, 0, 1), c: new T.Vector3(0, 0, hd) }
+    ];
 
     // حواف خشبية (بيزمنت)
     [[0, -hd + t / 2, ROOM.w], [0, hd - t / 2, ROOM.w]].forEach(function (p) {
