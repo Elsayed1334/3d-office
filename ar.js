@@ -3,12 +3,17 @@
   'use strict';
   var T = window.THREE, O = window.OFFICE;
   var $ = function (s) { return document.querySelector(s); };
+  function t(k, f) { return window.I18N.t(k, f); }
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = /(FBAN|FBAV|FB_IAB|Instagram|Line\/|Twitter|MicroMessenger)/i.test(ua);
 
   var arScene = null, arCam = null, arRoot = null, reticle = null;
   var mode = null;          // 'xr' | 'camera'
   var productId = null;
   var hitSource = null, session = null, videoStream = null;
-  var spin = { y: 0, drag: null };
+  var spin = { drag: null };
   var xrOK = false;
   if (navigator.xr && navigator.xr.isSessionSupported) {
     navigator.xr.isSessionSupported('immersive-ar').then(function (v) { xrOK = !!v; }, function () { xrOK = false; });
@@ -17,7 +22,6 @@
   var mainScene = function () { return window.__3d && window.__3d.scene; };
 
   function buildAR(id) {
-    var R = renderer();
     if (!arScene) {
       arScene = new T.Scene();
       arCam = new T.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.01, 80);
@@ -62,34 +66,49 @@
     $('#arScale').classList.remove('on');
     $('#cam').style.display = 'none';
     if (reticle) reticle.visible = false;
+    document.body.style.overflow = '';
   }
 
   function restore() {
     var R = renderer();
     mode = null;
     hideARUI();
-    if (videoStream) { videoStream.getTracks().forEach(function (t) { t.stop(); }); videoStream = null; }
-    var v = $('#cam'); v.srcObject = null; v.pause();
+    if (videoStream) { videoStream.getTracks().forEach(function (tr) { tr.stop(); }); videoStream = null; }
+    var v = $('#cam'); v.srcObject = null;
+    try { v.pause(); } catch (e) {}
     if (R) { R.setClearColor(0x04140f, 1); R.xr.enabled = false; }
-    var s = mainScene(); if (s) { s.background = new T.Color(0x0d3a2c); }
+    if (window.__ui && window.__ui.applyLight) window.__ui.applyLight();
+    else { var s = mainScene(); if (s) s.background = null; }
   }
 
   function xrSupported() { return !!(xrOK && navigator.xr && navigator.xr.requestSession); }
 
   /* ---------------- فتح ---------------- */
   function open(id) {
-    var sub = $('#arSub'), hint = $('#arHint');
-    var xrOK = xrSupported();
-    sub.textContent = xrOK
-      ? 'جهازك بيدعم الواقع المعزز. هتفتح الكاميرا، وحرّك الموبايل لحد ما تلاقي الأرض، وبعدين دوس عشان تحط ' + (id ? 'القطعة' : 'المكتب') + ' في مكانك بالحجم الحقيقي.'
-      : 'المتصفح ده مش بيدعم الواقع المعزز الحقيقي (WebXR). الواقع المعزز بيشتغل على أندرويد بـChrome مع ARCore. تقدر تجرّب عرض تقديري على الكاميرا، أو تفتح اللينك على موبايل أندرويد.';
-    hint.textContent = xrOK
-      ? 'المكتب بيتحط على الأرض بالحجم الحقيقي (مصغّر ١٦ مرة عشان يدخل في الغرفة).'
-      : 'العرض التقديري بيحط الشكل على صورة الكاميرا بس من غير تثبيت على الأرض — للتوضيح بس.';
-    $('#arStart').textContent = xrOK ? '📱 ابدأ AR' : '📷 جرّب على الكاميرا (تقديري)';
-    $('#arStart').onclick = function () {
-      if (xrOK) startXR(id); else startCamera(id);
-    };
+    var sub = $('#arSub'), hint = $('#arHint'), glb = $('#arGlb'), start = $('#arStart');
+    var ok = xrSupported();
+    var what = id ? O.P[id] && (window.I18N.lang === 'en' ? (O.P[id].name_en || O.P[id].name) : O.P[id].name) : '';
+
+    if (ok) {
+      sub.textContent = t('ar.subXr');
+      hint.textContent = t('ar.hintXr');
+      start.textContent = t('ar.startXr');
+      glb.style.display = 'none';
+      start.onclick = function () { startXR(id); };
+    } else if (isIOS) {
+      sub.textContent = t('ar.subIos');
+      hint.textContent = t('ar.hintIos');
+      start.textContent = t('ar.startCam');
+      glb.style.display = 'inline-flex';
+      start.onclick = function () { startCamera(id); };
+    } else {
+      sub.textContent = inApp ? t('ar.unsupported') : t('ar.subNoXr');
+      hint.textContent = t('ar.hintCam');
+      start.textContent = t('ar.startCam');
+      glb.style.display = 'inline-flex';
+      start.onclick = function () { startCamera(id); };
+    }
+    if (id && what) hint.textContent = hint.textContent;
     window.__ui.openSheet('sheetAR');
   }
 
@@ -117,14 +136,14 @@
         hitSource = null; session = null; restore();
       });
       mode = 'xr';
-      showARUI('حرّك الموبايل لحد ما تظهر الدايرة على الأرض، وبعدين دوس عشان تحط ' + (id ? 'القطعة' : 'المكتب') + '.', false);
+      showARUI(t('ar.tip'), false);
     } catch (e) {
       session = null;
       restore();
-      window.__ui.toast('الـAR مشتغلش على الجهاز ده — جرّب الكاميرا التقديرية');
-      var sheet = $('#sheetAR');
-      $('#arSub').textContent = 'المتصفح رفض تشغيل الواقع المعزز (' + (e && e.name ? e.name : 'خطأ') + '). جرّب العرض التقديري على الكاميرا.';
-      $('#arStart').textContent = '📷 جرّب على الكاميرا (تقديري)';
+      window.__ui.toast(t('ar.xrFail'));
+      $('#arSub').textContent = t('ar.xrErr') + ' (' + (e && e.name ? e.name : 'error') + '). ' + t('ar.tryCam');
+      $('#arStart').textContent = t('ar.startCam');
+      $('#arGlb').style.display = 'inline-flex';
       $('#arStart').onclick = function () { startCamera(id); };
       window.__ui.openSheet('sheetAR');
     }
@@ -136,20 +155,34 @@
     arRoot.position.copy(p);
     var e = new T.Euler().setFromRotationMatrix(reticle.matrix, 'YXZ');
     arRoot.rotation.set(0, e.y, 0);
-    window.__ui.toast('اتحط في مكانه ✓');
+    window.__ui.toast(t('ar.placed'));
   }
 
   /* ---------------- كاميرا تقديرية ---------------- */
+  function camErrorKey(e) {
+    var n = (e && e.name) || '';
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost') return 'ar.insecure';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'ar.unsupported';
+    if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') return 'ar.denied';
+    if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError') return 'ar.noCam';
+    if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') return 'ar.busy';
+    return 'ar.fail';
+  }
+
   async function startCamera(id) {
+    var v = $('#cam');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      window.__ui.toast(t(camErrorKey({ name: 'unsupported' })));
+      return;
+    }
     try {
       window.__ui.closeSheet();
-      var v = $('#cam');
       videoStream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false
       });
       v.srcObject = videoStream;
       v.style.display = 'block';
-      await v.play();
+      try { await v.play(); } catch (e) {}
       buildAR(id);
       var R = renderer();
       var s = mainScene(); if (s) s.background = null;
@@ -160,10 +193,15 @@
       var base = id ? 0.9 : 0.062;
       arRoot.scale.setScalar(base);
       $('#arRange').value = 7;
-      showARUI('اسحب بإيدك عشان تلف ' + (id ? 'القطعة' : 'المكتب') + ' · حرّك الشريط عشان تكبّر وتصغّر', true);
+      showARUI(t('ar.tipCam'), true);
     } catch (e) {
       restore();
-      window.__ui.toast('مش قادر أفتح الكاميرا — لازم تسمح للموقع بالكاميرا');
+      var key = camErrorKey(e);
+      window.__ui.toast(t(key));
+      $('#arSub').textContent = t(key);
+      $('#arStart').textContent = t('ar.startCam');
+      $('#arGlb').style.display = 'inline-flex';
+      window.__ui.openSheet('sheetAR');
     }
   }
 
@@ -177,7 +215,6 @@
     restore();
   });
 
-  // لف الموديل بالإيد في وضع الكاميرا
   var cv = $('#c');
   cv.addEventListener('pointerdown', function (e) { if (mode === 'camera') spin.drag = e.clientX; });
   cv.addEventListener('pointermove', function (e) {
@@ -214,5 +251,5 @@
     }
   };
 
-  window.AR = { open: open, restore: restore, isOpen: function () { return !!mode; } };
+  window.AR = { open: open, restore: restore, isOpen: function () { return !!mode; }, isIOS: isIOS };
 })();

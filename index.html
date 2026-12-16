@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مكتب ٣D — اعرض مكتبك للعميل</title>
 <meta name="theme-color" content="#04140f">
-<meta name="description" content="مكتب ثلاثي الأبعاد: تمشّي جوه المكتب، تغيير الألوان واللوجو، أسعار الأثاث، ولينك جاهز لكل عميل.">
+<meta name="description" content="مكتب ثلاثي الأبعاد: تمشّي جوه المكتب، تخصيص الأثاث والألوان، جولة، صور، عرض سعر، QR، ومشاركة ٣٦٠ — ولينك جاهز لكل عميل.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -17,89 +17,126 @@ gtag('config', 'G-1QWMDDZC1F');
 </script>
 </head>
 <body>
-<video id="cam" playsinline muted></video>
+<video id="cam" playsinline muted autoplay></video>
 <canvas id="c"></canvas>
 
 <div class="topbar">
   <div class="brand">
     <h1 id="shopName">مكتب الأناقة</h1>
-    <p id="shopTag">اعرض المكتب للعميل — من برّه أو من جوّه</p>
+    <p id="shopTag" data-i18n="brand.tag">اعرض المكتب للعميل — من برّه أو من جوّه</p>
+  </div>
+  <div class="langpill" id="langPill" role="group" aria-label="Language">
+    <button data-lang="ar" class="on">ع</button><button data-lang="en">EN</button>
   </div>
 </div>
 
 <nav class="actions" aria-label="أدوات">
-    <button class="btn" id="modeBtn"><span class="icon">🚶</span><span class="lbl">ادخل جوه</span></button>
-    <button class="btn" id="custBtn"><span class="icon">🎨</span><span class="lbl">تخصيص</span></button>
-    <button class="btn" id="prodBtn"><span class="icon">🛋️</span><span class="lbl">المنتجات</span></button>
-    <button class="btn" id="arBtn"><span class="icon">📱</span><span class="lbl">AR</span></button>
-    <button class="btn primary" id="shareBtn"><span class="icon">🔗</span><span class="lbl">لينك العميل</span></button>
+  <button class="btn" id="modeBtn"><span class="ic" data-ic="walk"></span><span class="lbl" data-i18n="nav.walk">ادخل جوه</span></button>
+  <button class="btn" id="custBtn"><span class="ic" data-ic="palette"></span><span class="lbl" data-i18n="nav.cust">تخصيص</span></button>
+  <button class="btn" id="toolsBtn"><span class="ic" data-ic="grid"></span><span class="lbl" data-i18n="nav.tools">أدوات</span></button>
+  <button class="btn" id="arBtn"><span class="ic" data-ic="cube"></span><span class="lbl" data-i18n="nav.ar">AR</span></button>
+  <button class="btn primary" id="shareBtn"><span class="ic" data-ic="link"></span><span class="lbl" data-i18n="nav.share">لينك العميل</span></button>
 </nav>
 
-<div class="warn" id="warn">المشهد بيتقلل تفاصيله تلقائيًا على الأجهزة الضعيفة.</div>
+<div class="warn" id="warn" data-i18n="warn.weak">المشهد بيتقلل تفاصيله تلقائيًا على الأجهزة الضعيفة.</div>
 
 <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
 <div class="hintbar" id="hint"></div>
-
 <div class="scrim" id="scrim"></div>
 
 <!-- ============ تخصيص ============ -->
 <section class="sheet" id="sheetCust" aria-label="تخصيص المكتب">
   <div class="grab"></div>
   <button class="close" data-close>✕</button>
-  <h2>تخصيص المكتب</h2>
-  <p class="sub">كل تغيير بيظهر فورًا على المشهد، وبيتحفظ على جهازك.</p>
+  <h2 data-i18n="cust.title">تخصيص المكتب</h2>
+  <p class="sub" data-i18n="cust.sub">كل تغيير بيظهر فورًا على المشهد، وبيتحفظ على جهازك.</p>
 
   <div class="field">
-    <label for="inName">اسم المكتب</label>
+    <label for="inName" data-i18n="cust.name">اسم المكتب</label>
     <input type="text" id="inName" maxlength="28" placeholder="مكتب الأناقة">
   </div>
 
   <div class="field">
-    <label>لون الحوائط</label>
+    <label data-i18n="cust.walls">لون الحوائط</label>
     <div class="swatches" id="wallSw"></div>
   </div>
 
   <div class="field">
-    <label>الأرضية</label>
+    <label data-i18n="cust.floor">الأرضية</label>
     <div class="seg" id="floorSeg">
-      <button data-ft="wood">خشب</button>
-      <button data-ft="tile">سيراميك</button>
-      <button data-ft="carpet">سجاد</button>
+      <button data-ft="wood" data-i18n="cust.floorWood">خشب</button>
+      <button data-ft="tile" data-i18n="cust.floorTile">سيراميك</button>
+      <button data-ft="carpet" data-i18n="cust.floorCarpet">سجاد</button>
     </div>
     <div class="swatches" id="floorSw" style="margin-top:8px"></div>
   </div>
 
   <div class="field">
-    <label>لون الأثاث</label>
+    <label data-i18n="cust.wood">لون الأثاث</label>
     <div class="swatches" id="woodSw"></div>
   </div>
 
   <div class="field">
-    <label>لون المعدن (الأرجل والمقابض)</label>
+    <label data-i18n="cust.metal">لون المعدن (الأرجل والمقابض)</label>
     <div class="swatches" id="metalSw"></div>
   </div>
 
   <div class="field">
-    <label>الإضاءة</label>
+    <label data-i18n="cust.light">الإضاءة</label>
     <div class="seg" id="lightSeg">
-      <button data-lt="day">☀️ نهار</button>
-      <button data-lt="night">🌙 ليل</button>
+      <button data-lt="day" data-i18n="cust.lightDay">☀️ نهار</button>
+      <button data-lt="warm" data-i18n="cust.lightWarm">🌤 دافئ</button>
+      <button data-lt="evening" data-i18n="cust.lightEvening">🌇 مساء</button>
+      <button data-lt="night" data-i18n="cust.lightNight">🌙 ليل</button>
+    </div>
+    <div class="slider">
+      <span data-i18n="cust.intensity">شدة الإضاءة</span>
+      <input type="range" id="lightRange" min="30" max="180" value="100">
+      <b id="lightVal">100%</b>
     </div>
   </div>
 
   <div class="field">
-    <label>لوجو المكتب (بيظهر على الحيطة)</label>
+    <label data-i18n="cust.logo">لوجو المكتب (بيظهر على الحيطة)</label>
     <div class="file">
-      <label class="btn" for="inLogo">📷 ارفع اللوجو</label>
+      <label class="btn" for="inLogo" data-i18n="cust.upload">📷 ارفع اللوجو</label>
       <input type="file" id="inLogo" accept="image/*">
       <img class="thumb" id="logoPrev" alt="">
-      <button class="btn ghost" id="logoDel" style="display:none">امسح</button>
+      <button class="btn ghost" id="logoDel" style="display:none" data-i18n="cust.clear">امسح</button>
     </div>
-    <div class="hint">أفضل نتيجة: صورة مربّعة أو عريضة بخلفية شفافة (PNG). بنصغّرها تلقائيًا عشان الصفحة تفضل سريعة.</div>
+    <div class="hint" data-i18n="cust.logoHint">أفضل نتيجة: صورة مربّعة أو عريضة بخلفية شفافة (PNG). بنصغّرها تلقائيًا عشان الصفحة تفضل سريعة.</div>
+  </div>
+
+  <div class="field">
+    <label data-i18n="cust.placed">القطع اللي في المكتب</label>
+    <div class="list" id="placedList"></div>
+    <div class="hint" data-i18n="cust.placedHint">دوس على أي قطعة في المشهد عشان تحرّكها أو تلفّها أو تشيلها.</div>
   </div>
 
   <div class="hr"></div>
-  <button class="btn wide" id="resetBtn">🔄 استعادة الشكل الافتراضي</button>
+  <button class="btn wide" id="resetBtn" data-i18n="cust.reset">🔄 استعادة الشكل الافتراضي</button>
+</section>
+
+<!-- ============ أدوات ============ -->
+<section class="sheet" id="sheetTools" aria-label="أدوات">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2 data-i18n="tools.title">أدوات العرض</h2>
+  <p class="sub" data-i18n="tools.sub">كل اللي تحتاجه عشان تعرض المكتب على العميل وتقفل البيعة.</p>
+  <div class="tiles">
+    <button class="tile" id="tTour"><span class="ic" data-ic="play"></span><b data-i18n="tool.tour">جولة داخل المكتب</b><small data-i18n="tool.tourSub">مشي تلقائي بالكاميرا</small></button>
+    <button class="tile" id="tGallery"><span class="ic" data-ic="camera"></span><b data-i18n="tool.gallery">معرض صور</b><small data-i18n="tool.gallerySub">صور من زوايا المكتب</small></button>
+    <button class="tile" id="tMeasure"><span class="ic" data-ic="ruler"></span><b data-i18n="tool.measure">قياس المسافات</b><small data-i18n="tool.measureSub">دوس نقطتين وتعرف المسافة</small></button>
+    <button class="tile" id="tCompare"><span class="ic" data-ic="split"></span><b data-i18n="tool.compare">قبل / بعد</b><small data-i18n="tool.compareSub">الأصلي جنب تصميمك</small></button>
+    <button class="tile" id="tSize"><span class="ic" data-ic="person"></span><b data-i18n="tool.size">جرّب المقاس</b><small data-i18n="tool.sizeSub">شخص بطولك جنب الأثاث</small></button>
+    <button class="tile" id="tPano"><span class="ic" data-ic="globe"></span><b data-i18n="tool.pano">مشاركة ٣٦٠</b><small data-i18n="tool.panoSub">صورة بانوراما تدور</small></button>
+    <button class="tile" id="tTemplates"><span class="ic" data-ic="layout"></span><b data-i18n="tool.templates">نماذج جاهزة</b><small data-i18n="tool.templatesSub">٤ مكاتب جاهزة بضغطة</small></button>
+    <button class="tile" id="tQuote"><span class="ic" data-ic="receipt"></span><b data-i18n="tool.quote">عرض سعر واتساب</b><small data-i18n="tool.quoteSub">فاتورة القطع على واتساب</small></button>
+    <button class="tile" id="tQr"><span class="ic" data-ic="qr"></span><b data-i18n="tool.qr">QR التصميم</b><small data-i18n="tool.qrSub">كود يفتح التصميم</small></button>
+    <button class="tile" id="tPdf"><span class="ic" data-ic="pdf"></span><b data-i18n="tool.pdf">تصدير PDF</b><small data-i18n="tool.pdfSub">عرض سعر بصور</small></button>
+    <button class="tile" id="tGlb"><span class="ic" data-ic="download"></span><b data-i18n="tool.glb">تحميل 3D (GLB)</b><small data-i18n="tool.glbSub">ملف يفتح في أي برنامج</small></button>
+    <button class="tile" id="tProducts"><span class="ic" data-ic="sofa"></span><b data-i18n="tool.products">المنتجات</b><small data-i18n="tool.productsSub">القطع والأسعار</small></button>
+  </div>
 </section>
 
 <!-- ============ منتج ============ -->
@@ -113,22 +150,28 @@ gtag('config', 'G-1QWMDDZC1F');
       <p class="sub" id="pCat" style="margin:2px 0 0">—</p>
     </div>
   </div>
-  <div class="price"><b id="pPrice">—</b><span>ريال</span></div>
+  <div class="price"><b id="pPrice">—</b><span data-i18n="common.sar">ريال</span></div>
   <div class="specs">
-    <div class="spec"><span>المقاس</span><b id="pSize">—</b></div>
-    <div class="spec"><span>الخامة</span><b id="pMat">—</b></div>
+    <div class="spec"><span data-i18n="prod.size">المقاس</span><b id="pSize">—</b></div>
+    <div class="spec"><span data-i18n="prod.mat">الخامة</span><b id="pMat">—</b></div>
   </div>
   <p class="sub" id="pDesc" style="margin:0 0 12px">—</p>
-  <button class="btn wide primary" id="pAr">📱 شوف القطعة في مكانك (AR)</button>
-  <div class="hint">السعر والمقاسات توضيحية للعرض — تتغيّر من بيانات المنتجات.</div>
+  <div class="btnrow">
+    <button class="btn wide" id="pAdd" data-i18n="prod.add">➕ أضف قطعة زي دي</button>
+    <button class="btn wide" id="pMove" data-i18n="prod.move">✥ حرّكها</button>
+    <button class="btn wide" id="pRotate" data-i18n="prod.rotate">⟳ لفّها ٤٥°</button>
+    <button class="btn wide ghost" id="pRemove" data-i18n="prod.remove">🗑 شيلها</button>
+  </div>
+  <button class="btn wide primary" id="pAr" data-i18n="prod.ar">📱 شوف القطعة في مكانك (AR)</button>
+  <div class="hint" data-i18n="prod.note">السعر والمقاسات توضيحية للعرض — تتغيّر من بيانات المنتجات.</div>
 </section>
 
 <!-- ============ قائمة المنتجات ============ -->
 <section class="sheet" id="sheetList" aria-label="المنتجات">
   <div class="grab"></div>
   <button class="close" data-close>✕</button>
-  <h2>كل القطع في المكتب</h2>
-  <p class="sub">دوس على أي قطعة في المشهد أو من القايمة، وتشوف المقاس والخامة والسعر.</p>
+  <h2 data-i18n="list.title">كل القطع المتاحة</h2>
+  <p class="sub" data-i18n="list.sub">دوس على أي قطعة تشوف المقاس والخامة والسعر، وتضيفها للمكتب.</p>
   <div class="cards" id="cards"></div>
 </section>
 
@@ -136,23 +179,26 @@ gtag('config', 'G-1QWMDDZC1F');
 <section class="sheet" id="sheetShare" aria-label="لينك العميل">
   <div class="grab"></div>
   <button class="close" data-close>✕</button>
-  <h2>لينك جاهز للعميل</h2>
-  <p class="sub">اللينك بيفتح نفس الشكل اللي ظبطته: الاسم، الألوان، والأرضية — واللوجو كمان لو حجمه مناسب. من غير سيرفر ومن غير حساب.</p>
+  <h2 data-i18n="share.title">لينك جاهز للعميل</h2>
+  <p class="sub" id="shareSub">—</p>
   <div class="field">
-    <label for="inClient">اسم العميل (للحفظ عندك)</label>
-    <input type="text" id="inClient" maxlength="30" placeholder="مثال: شركة النخيل">
+    <label for="inClient" data-i18n="share.client">اسم العميل (للحفظ عندك)</label>
+    <input type="text" id="inClient" maxlength="30" placeholder="شركة النخيل">
   </div>
   <div class="field">
-    <label for="shareLink">اللينك</label>
+    <label for="shareLink" data-i18n="share.link">اللينك</label>
     <textarea id="shareLink" rows="3" readonly></textarea>
   </div>
   <div class="row" style="gap:8px">
-    <button class="btn wide" id="copyBtn">📋 نسخ</button>
-    <button class="btn wide" id="waBtn">💬 واتساب</button>
+    <button class="btn wide" id="copyBtn" data-i18n="share.copy">📋 نسخ</button>
+    <button class="btn wide" id="waBtn" data-i18n="share.wa">💬 واتساب</button>
   </div>
-  <button class="btn wide primary" id="saveClient" style="margin-top:8px">💾 احفظ النسخة عندي</button>
+  <div class="row" style="gap:8px;margin-top:8px">
+    <button class="btn wide" id="qrFromShare" data-i18n="share.qr">🔳 QR للتصميم</button>
+    <button class="btn wide primary" id="saveClient" data-i18n="share.save">💾 احفظ النسخة</button>
+  </div>
   <div class="hr"></div>
-  <label class="sub" style="display:block;margin-bottom:8px">النسخ المحفوظة</label>
+  <label class="sub" style="display:block;margin-bottom:8px" data-i18n="share.saved">النسخ المحفوظة</label>
   <div class="list" id="clientsList"></div>
 </section>
 
@@ -160,23 +206,145 @@ gtag('config', 'G-1QWMDDZC1F');
 <section class="sheet" id="sheetAR" aria-label="الواقع المعزز">
   <div class="grab"></div>
   <button class="close" data-close>✕</button>
-  <h2>شوف المكتب في مكانك</h2>
+  <h2 data-i18n="ar.title">شوف المكتب في مكانك</h2>
   <p class="sub" id="arSub">—</p>
-  <button class="btn wide primary" id="arStart">📱 ابدأ الكاميرا</button>
+  <button class="btn wide primary" id="arStart">📱 ابدأ</button>
+  <button class="btn wide" id="arGlb" style="margin-top:8px;display:none" data-i18n="ar.glb">⬇️ نزّل ملف 3D (GLB)</button>
   <div class="hint" id="arHint">—</div>
 </section>
 
+<!-- ============ عرض سعر ============ -->
+<section class="sheet" id="sheetQuote" aria-label="عرض سعر">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2 data-i18n="quote.title">عرض سعر جاهز</h2>
+  <p class="sub" data-i18n="quote.sub">بيتحسب من القطع اللي في المكتب دلوقتي. ابعته للعميل على واتساب بضغطة.</p>
+  <div class="field">
+    <label for="qClient" data-i18n="quote.client">اسم العميل</label>
+    <input type="text" id="qClient" maxlength="40" placeholder="شركة النخيل">
+  </div>
+  <div class="field">
+    <label class="switch"><input type="checkbox" id="qVat"><span data-i18n="quote.vat">أضف ضريبة القيمة المضافة ١٥٪</span></label>
+  </div>
+  <div class="quotebox" id="quoteBox"></div>
+  <div class="row" style="gap:8px">
+    <button class="btn wide" id="qCopy" data-i18n="quote.copy">📋 انسخ النص</button>
+    <button class="btn wide primary" id="qWa" data-i18n="quote.wa">💬 واتساب</button>
+  </div>
+</section>
+
+<!-- ============ QR ============ -->
+<section class="sheet" id="sheetQr" aria-label="QR">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2 data-i18n="qr.title">QR التصميم</h2>
+  <p class="sub" data-i18n="qr.sub">العميل يمسح الكود بكاميرا موبايله، التصميم يفتح عنده بنفس الشكل والألوان.</p>
+  <div class="qrwrap"><canvas id="qrCanvas" width="640" height="640"></canvas></div>
+  <p class="hint" id="qrNote" data-i18n="qr.note">الكود بيحمل الألوان والقطع والترتيب — من غير اللوجو (حجمه أكبر من سعة الكود).</p>
+  <div class="row" style="gap:8px">
+    <button class="btn wide" id="qrDl" data-i18n="qr.download">⬇️ نزّل الصورة</button>
+    <button class="btn wide" id="qrCopy" data-i18n="qr.copy">📋 انسخ اللينك</button>
+  </div>
+</section>
+
+<!-- ============ نماذج ============ -->
+<section class="sheet" id="sheetTpl" aria-label="نماذج">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2 data-i18n="tpl.title">نماذج مكاتب جاهزة</h2>
+  <p class="sub" data-i18n="tpl.sub">اختار نموذج وابدأ منه — وتقدر تعدّل أي حاجة بعده.</p>
+  <div class="cards" id="tplCards"></div>
+</section>
+
+<!-- ============ معرض ============ -->
+<section class="sheet" id="sheetGallery" aria-label="معرض الصور">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2 data-i18n="gal.title">معرض صور المكتب</h2>
+  <p class="sub" data-i18n="gal.sub">صور من زوايا مختلفة — نزّلها أو استخدمها في عرض السعر.</p>
+  <button class="btn wide" id="galShot" data-i18n="gal.shot">📸 صوّر الزاوية الحالية</button>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- ============ قياس ============ -->
+<section class="sheet" id="sheetMeasure" aria-label="قياس">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2 data-i18n="msr.title">قياس المسافات</h2>
+  <p class="sub" data-i18n="msr.sub">دوس على الأرض نقطتين، والتطبيق يقولك المسافة بالمتر. المساحة الكلية للمكتب: ١٦ × ١٢ = ١٩٢ م².</p>
+  <div class="list" id="msrList"></div>
+  <div class="row" style="gap:8px;margin-top:10px">
+    <button class="btn wide" id="msrClear" data-i18n="msr.clear">🧹 امسح القياسات</button>
+    <button class="btn wide primary" id="msrDone" data-i18n="msr.done">✓ خلصت</button>
+  </div>
+</section>
+
+<!-- ============ جرّب المقاس ============ -->
+<section class="sheet" id="sheetSize" aria-label="جرّب المقاس">
+  <div class="grab"></div>
+  <button class="close" data-close>✕</button>
+  <h2 data-i18n="size.title">جرّب المقاس</h2>
+  <p class="sub" data-i18n="size.sub">شخص بطولك واقف جنب الأثاث — عشان تتأكد إن المقاسات مناسبة للمكتب.</p>
+  <div class="slider">
+    <span data-i18n="size.height">الطول</span>
+    <input type="range" id="sizeRange" min="140" max="200" value="175">
+    <b id="sizeVal">١٧٥ سم</b>
+  </div>
+  <div class="row" style="gap:8px">
+    <button class="btn wide" id="sizeShow" data-i18n="size.show">👤 ورّيني الشخص</button>
+    <button class="btn wide ghost" id="sizeHide" data-i18n="size.hide">اخفيه</button>
+  </div>
+</section>
+
 <div id="arui">
-  <div class="tip" id="arTip">حرّك الموبايل لحد ما تظهر الدايرة على الأرض، وبعدين دوس في أي مكان عشان تحط المكتب.</div>
+  <div class="tip" id="arTip">—</div>
   <div class="scale" id="arScale"><input type="range" id="arRange" min="3" max="20" value="7"></div>
-  <button class="btn primary exit" id="arExit">✕ اقفل</button>
+  <button class="btn primary exit" id="arExit">✕</button>
 </div>
+
+<!-- ============ مقارنة قبل/بعد ============ -->
+<div id="cmp" aria-hidden="true">
+  <img id="cmpImg" alt="">
+  <div class="cmpbar" id="cmpBar"><span></span></div>
+  <div class="cmplbl left" data-i18n="cmp.after">تصميمك</div>
+  <div class="cmplbl right" data-i18n="cmp.before">الأصلي</div>
+  <button class="btn exit" id="cmpExit" data-i18n="common.close">✕ اقفل</button>
+</div>
+
+<!-- ============ ٣٦٠ ============ -->
+<div id="pano" aria-hidden="true">
+  <canvas id="panoCanvas"></canvas>
+  <div class="panoTip" id="panoTip" data-i18n="pano.tip">اسحب بإيدك عشان تبص حوالين المكتب</div>
+  <div class="panobar">
+    <button class="btn" id="panoDl" data-i18n="pano.download">⬇️ نزّل الصورة</button>
+    <button class="btn" id="panoLink" data-i18n="pano.link">🔗 لينك ٣٦٠</button>
+    <button class="btn primary" id="panoExit" data-i18n="common.close">✕ اقفل</button>
+  </div>
+</div>
+
+<!-- ============ جولة ============ -->
+<div id="tour" aria-hidden="true">
+  <div class="tourcap"><b id="tourTitle">—</b><span id="tourText">—</span></div>
+  <div class="tourbar">
+    <button class="btn" id="tourPrev">‹</button>
+    <button class="btn" id="tourPause" data-i18n="tour.pause">⏸ وقف</button>
+    <button class="btn" id="tourNext">›</button>
+    <button class="btn primary" id="tourExit" data-i18n="tour.exit">✕ خروج</button>
+  </div>
+</div>
+
+<!-- ============ lightbox ============ -->
+<div id="lb"><img id="lbImg" alt=""><button class="btn exit" id="lbExit" data-i18n="common.close">✕ اقفل</button><a class="btn dl" id="lbDl" download="office3d.jpg" data-i18n="common.download">⬇️ نزّل</a></div>
 
 <div class="toast" id="toast"></div>
 
 <script src="three.min.js"></script>
-<script src="office.js?v=19"></script>
-<script src="app.js?v=19"></script>
-<script src="ar.js?v=19"></script>
+<script src="qr.js"></script>
+<script src="i18n.js?v=20"></script>
+<script src="office.js?v=20"></script>
+<script src="export.js?v=20"></script>
+<script src="app.js?v=20"></script>
+<script src="tools.js?v=20"></script>
+<script src="ar.js?v=20"></script>
 </body>
 </html>

@@ -6,24 +6,123 @@
   /* ---------------- بيانات المنتجات (أسعار ومقاسات توضيحية) ---------------- */
   var PRODUCTS = [
     { id: 'desk', name: 'مكتب تنفيذي', cat: 'مكاتب', price: 2450, size: '١٨٠ × ٩٠ × ٧٥ سم', mat: 'خشب MDF + قشرة',
-      desc: 'مكتب بستة أرجل معدنية، فيه فتحة كابلات وسطح مقاوم للخدش. مناسب لغرفة إدارية أو محطة عمل.' },
+      name_en: 'Executive desk', cat_en: 'Desks', size_en: '180 × 90 × 75 cm', mat_en: 'MDF + veneer',
+      desc: 'مكتب بستة أرجل معدنية، فيه فتحة كابلات وسطح مقاوم للخدش. مناسب لغرفة إدارية أو محطة عمل.',
+      desc_en: 'Six metal legs, a cable port and a scratch-resistant top. Fits an executive room or a workstation.' },
     { id: 'chair', name: 'كرسي مكتب شبكي', cat: 'كراسي', price: 890, size: '٦٤ × ٦٤ × ١١٥ سم', mat: 'شبك + بلاستيك',
-      desc: 'ظهر شبكي، مسند رأس، وارتفاع قابل للتعديل. متحمّل لجلوس طويل.' },
+      name_en: 'Mesh office chair', cat_en: 'Chairs', size_en: '64 × 64 × 115 cm', mat_en: 'Mesh + plastic',
+      desc: 'ظهر شبكي، مسند رأس، وارتفاع قابل للتعديل. متحمّل لجلوس طويل.',
+      desc_en: 'Mesh back, headrest and adjustable height. Built for long sitting.' },
     { id: 'meet', name: 'طاولة اجتماعات', cat: 'اجتماعات', price: 3900, size: '٢٤٠ × ١١٠ × ٧٥ سم', mat: 'خشب + حديد',
-      desc: 'تسع ٨ كراسي، بقاعدة حديد ثابتة وفتحة كابلات في النص.' },
+      name_en: 'Meeting table', cat_en: 'Meeting', size_en: '240 × 110 × 75 cm', mat_en: 'Wood + steel',
+      desc: 'تسع ٨ كراسي، بقاعدة حديد ثابتة وفتحة كابلات في النص.',
+      desc_en: 'Seats eight, with a fixed steel base and a central cable port.' },
     { id: 'cab', name: 'خزانة ملفات', cat: 'تخزين', price: 1250, size: '٩٠ × ٤٥ × ١٨٠ سم', mat: 'معدن مطلي',
-      desc: 'أربع أدراج بقفل مركزي، وعجلات مخفية. بتتفتح من الجنب.' },
+      name_en: 'File cabinet', cat_en: 'Storage', size_en: '90 × 45 × 180 cm', mat_en: 'Coated steel',
+      desc: 'أربع أدراج بقفل مركزي، وعجلات مخفية. بتتفتح من الجنب.',
+      desc_en: 'Four drawers with a central lock and hidden castors. Opens from the side.' },
     { id: 'sofa', name: 'كنبة استقبال', cat: 'استقبال', price: 2100, size: '٢١٠ × ٨٥ × ٨٠ سم', mat: 'قماش + خشب',
-      desc: 'ثلاث مقاعد بقماش مقاوم للبقع، مع قاعدة خشب طبيعي.' },
+      name_en: 'Reception sofa', cat_en: 'Reception', size_en: '210 × 85 × 80 cm', mat_en: 'Fabric + wood',
+      desc: 'ثلاث مقاعد بقماش مقاوم للبقع، مع قاعدة خشب طبيعي.',
+      desc_en: 'Three seats in stain-resistant fabric on a solid wood base.' },
     { id: 'recep', name: 'كونتر استقبال', cat: 'استقبال', price: 3200, size: '١٨٠ × ٧٠ × ١١٠ سم', mat: 'خشب + كوريان',
-      desc: 'كونتر بواجهة منحنية وسطح كوريان، فيه مكان للوجو المكتب.' },
+      name_en: 'Reception counter', cat_en: 'Reception', size_en: '180 × 70 × 110 cm', mat_en: 'Wood + Corian',
+      desc: 'كونتر بواجهة منحنية وسطح كوريان، فيه مكان للوجو المكتب.',
+      desc_en: 'Curved front with a Corian top and a spot for the office logo.' },
     { id: 'lamp', name: 'أباجورة أرضية', cat: 'إضاءة', price: 320, size: '٤٠ × ٤٠ × ١٦٠ سم', mat: 'معدن + قماش',
-      desc: 'قاعدة معدنية ثقيلة وجسم قماشي، بمفتاح قدم.' },
+      name_en: 'Floor lamp', cat_en: 'Lighting', size_en: '40 × 40 × 160 cm', mat_en: 'Metal + fabric',
+      desc: 'قاعدة معدنية ثقيلة وجسم قماشي، بمفتاح قدم.',
+      desc_en: 'Heavy metal base with a fabric shade and a foot switch.' },
     { id: 'plant', name: 'نبتة زينة', cat: 'ديكور', price: 180, size: '٦٠ × ٦٠ × ١٤٠ سم', mat: 'بلاستيك + أصيص',
-      desc: 'نبتة داخلية ما بتحتاجش شمس مباشرة، وأصيص سيراميك.' }
+      name_en: 'Decorative plant', cat_en: 'Decor', size_en: '60 × 60 × 140 cm', mat_en: 'Plastic + pot',
+      desc: 'نبتة داخلية ما بتحتاجش شمس مباشرة، وأصيص سيراميك.',
+      desc_en: 'An indoor plant that needs no direct sun, in a ceramic pot.' }
   ];
   var P = {};
   PRODUCTS.forEach(function (p) { P[p.id] = p; });
+
+  /* ---------------- التخطيطات والنماذج الجاهزة ---------------- */
+  var IDS = ['desk', 'chair', 'meet', 'cab', 'sofa', 'recep', 'lamp', 'plant'];
+
+  var LAYOUT_DEF = [
+    { id: 'desk', x: -4.9, z: -3.5, r: 0 },
+    { id: 'desk', x: 0, z: -3.5, r: 0 },
+    { id: 'desk', x: 4.9, z: -3.5, r: 0 },
+    { id: 'chair', x: -4.9, z: -2.75, r: 0 },
+    { id: 'chair', x: 0, z: -2.75, r: 0 },
+    { id: 'chair', x: 4.9, z: -2.75, r: 0 },
+    { id: 'meet', x: 4.6, z: 2.4, r: 0 },
+    { id: 'sofa', x: -5.2, z: 2.6, r: Math.PI },
+    { id: 'recep', x: -3.6, z: 4.4, r: Math.PI },
+    { id: 'cab', x: -7.1, z: -1.0, r: Math.PI / 2 },
+    { id: 'cab', x: -7.1, z: -2.1, r: Math.PI / 2 },
+    { id: 'lamp', x: -6.9, z: 4.2, r: 0 },
+    { id: 'plant', x: 7.0, z: 4.9, r: 0 },
+    { id: 'plant', x: -7.2, z: -4.9, r: 0 },
+    { id: 'plant', x: 7.2, z: -4.7, r: 0 }
+  ];
+
+  var TEMPLATES = {
+    exec: {
+      pal: { wall: '#e4e7dc', floor: '#8a6a44', floorType: 'wood', wood: '#8a5a35', metal: '#3b3f42', light: 'day' },
+      layout: [
+        { id: 'desk', x: 0, z: -3.4, r: 0 },
+        { id: 'chair', x: 0, z: -2.6, r: 0 },
+        { id: 'chair', x: -1.5, z: -1.7, r: Math.PI },
+        { id: 'chair', x: 1.5, z: -1.7, r: Math.PI },
+        { id: 'sofa', x: -5.4, z: 2.4, r: Math.PI },
+        { id: 'cab', x: -7.1, z: -1.0, r: Math.PI / 2 },
+        { id: 'cab', x: -7.1, z: -2.1, r: Math.PI / 2 },
+        { id: 'lamp', x: -6.9, z: 4.2, r: 0 },
+        { id: 'plant', x: 6.9, z: 4.8, r: 0 },
+        { id: 'plant', x: -7.2, z: -4.9, r: 0 },
+        { id: 'plant', x: 7.2, z: -4.7, r: 0 }
+      ]
+    },
+    reception: {
+      pal: { wall: '#dcd3c3', floor: '#b9b2a5', floorType: 'tile', wood: '#c19a6b', metal: '#c9a227', light: 'warm' },
+      layout: [
+        { id: 'recep', x: 0, z: 3.4, r: Math.PI },
+        { id: 'sofa', x: -4.8, z: 3.0, r: Math.PI },
+        { id: 'sofa', x: 4.8, z: 3.0, r: Math.PI },
+        { id: 'desk', x: 0, z: -3.6, r: 0 },
+        { id: 'chair', x: 0, z: -2.85, r: 0 },
+        { id: 'cab', x: 6.9, z: -1.0, r: -Math.PI / 2 },
+        { id: 'lamp', x: -6.9, z: 1.2, r: 0 },
+        { id: 'lamp', x: 6.9, z: 1.2, r: 0 },
+        { id: 'plant', x: 6.6, z: 4.6, r: 0 },
+        { id: 'plant', x: -6.6, z: 4.6, r: 0 },
+        { id: 'plant', x: -7.2, z: -4.6, r: 0 }
+      ]
+    },
+    meeting: {
+      pal: { wall: '#c9d6d2', floor: '#3d4a52', floorType: 'carpet', wood: '#4b3a2c', metal: '#9aa3a8', light: 'evening' },
+      layout: [
+        { id: 'meet', x: 0, z: 0, r: 0 },
+        { id: 'cab', x: -7.1, z: -1.0, r: Math.PI / 2 },
+        { id: 'cab', x: -7.1, z: -2.1, r: Math.PI / 2 },
+        { id: 'sofa', x: 0, z: 4.4, r: Math.PI },
+        { id: 'lamp', x: -6.9, z: 4.2, r: 0 },
+        { id: 'plant', x: 7.0, z: 4.8, r: 0 },
+        { id: 'plant', x: -7.2, z: -4.8, r: 0 },
+        { id: 'plant', x: 7.2, z: -4.6, r: 0 }
+      ]
+    },
+    startup: {
+      pal: { wall: '#e8d7c8', floor: '#7d6b58', floorType: 'wood', wood: '#9c6b4a', metal: '#1f2b26', light: 'day' },
+      layout: [
+        { id: 'desk', x: -4.9, z: -3.5, r: 0 }, { id: 'chair', x: -4.9, z: -2.75, r: 0 },
+        { id: 'desk', x: 0, z: -3.5, r: 0 }, { id: 'chair', x: 0, z: -2.75, r: 0 },
+        { id: 'desk', x: 4.9, z: -3.5, r: 0 }, { id: 'chair', x: 4.9, z: -2.75, r: 0 },
+        { id: 'desk', x: -4.9, z: -0.3, r: 0 }, { id: 'chair', x: -4.9, z: 0.45, r: Math.PI },
+        { id: 'desk', x: 0, z: -0.3, r: 0 }, { id: 'chair', x: 0, z: 0.45, r: Math.PI },
+        { id: 'desk', x: 4.9, z: -0.3, r: 0 }, { id: 'chair', x: 4.9, z: 0.45, r: Math.PI },
+        { id: 'sofa', x: -5.0, z: 4.2, r: Math.PI },
+        { id: 'plant', x: 7.0, z: 4.8, r: 0 },
+        { id: 'plant', x: -7.2, z: -4.9, r: 0 }
+      ]
+    }
+  };
 
   /* ---------------- أدوات ---------------- */
   function lam(color) { return new T.MeshLambertMaterial({ color: color }); }
@@ -373,39 +472,13 @@
       });
     });
 
-    // ---- الأثاث ----
-    var layout = [
-      { id: 'desk', x: -4.9, z: -3.5, r: 0 },
-      { id: 'desk', x: 0, z: -3.5, r: 0 },
-      { id: 'desk', x: 4.9, z: -3.5, r: 0 },
-      { id: 'chair', x: -4.9, z: -2.75, r: 0 },
-      { id: 'chair', x: 0, z: -2.75, r: 0 },
-      { id: 'chair', x: 4.9, z: -2.75, r: 0 },
-      { id: 'meet', x: 4.6, z: 2.4, r: 0 },
-      { id: 'sofa', x: -5.2, z: 2.6, r: Math.PI },
-      { id: 'recep', x: -3.6, z: 4.4, r: Math.PI },
-      { id: 'cab', x: -7.1, z: -1.0, r: Math.PI / 2 },
-      { id: 'cab', x: -7.1, z: -2.1, r: Math.PI / 2 },
-      { id: 'lamp', x: -6.9, z: 4.2, r: 0 },
-      { id: 'plant', x: 7.0, z: 4.9, r: 0 },
-      { id: 'plant', x: -7.2, z: -4.9, r: 0 },
-      { id: 'plant', x: 7.2, z: -4.7, r: 0 }
-    ];
-    var makers = { desk: makeDesk, chair: makeChair, meet: makeMeet, cab: makeCab, sofa: makeSofa, recep: makeRecep, lamp: makeLamp, plant: makePlant };
+    // ---- الأثاث (بيتبني من التخطيط الحالي) ----
+    refs.items = new T.Group();
+    root.add(refs.items);
     refs.pickables = [];
     refs.obstacles = [];
-    layout.forEach(function (it) {
-      var g = makers[it.id]();
-      g.position.set(it.x, 0, it.z);
-      g.rotation.y = it.r;
-      g.userData.prod = it.id;
-      g.traverse(function (o) { o.userData.prod = it.id; });
-      root.add(g);
-      refs.pickables.push(g);
-      if (it.id !== 'plant' && it.id !== 'lamp') {
-        refs.obstacles.push({ x: it.x, z: it.z, r: it.id === 'meet' ? 1.5 : it.id === 'sofa' ? 1.2 : 1.0 });
-      }
-    });
+    refs.uid = 1;
+    setLayout(LAYOUT_DEF);
 
     // ---- شخصيات بتمشي (اختياري) ----
     refs.people = [];
@@ -424,6 +497,86 @@
 
     drawSign({ name: 'مكتب الأناقة' });
     return refs;
+  }
+
+  /* ---------------- بناء الأثاث من التخطيط ---------------- */
+  function setLayout(layout) {
+    if (!refs.items) return;
+    for (var i = refs.items.children.length - 1; i >= 0; i--) {
+      var ch = refs.items.children[i];
+      refs.items.remove(ch);
+      ch.traverse(function (o) { if (o.geometry && o.geometry.dispose) o.geometry.dispose(); });
+    }
+    refs.pickables = [];
+    refs.obstacles = [];
+    (layout || []).forEach(function (it) {
+      var g = make(it.id);
+      g.position.set(it.x || 0, 0, it.z || 0);
+      g.rotation.y = it.r || 0;
+      if (!it.uid) it.uid = 'u' + (refs.uid++);
+      g.userData.uid = it.uid;
+      g.userData.prod = it.id;
+      g.traverse(function (o) { o.userData.uid = it.uid; o.userData.prod = it.id; });
+      refs.items.add(g);
+      refs.pickables.push(g);
+      if (it.id !== 'plant' && it.id !== 'lamp') {
+        refs.obstacles.push({
+          x: it.x || 0, z: it.z || 0,
+          r: it.id === 'meet' ? 1.5 : (it.id === 'sofa' || it.id === 'recep') ? 1.2 : 1.0
+        });
+      }
+    });
+  }
+
+  /* ---------------- شخص للمقاس ---------------- */
+  var human = null;
+  function makeHuman(hCm) {
+    var g = new T.Group();
+    var mat = new T.MeshLambertMaterial({ color: 0xe3c766, transparent: true, opacity: 0.92 });
+    var skin = new T.MeshLambertMaterial({ color: 0xf0d9b5 });
+    var h = (hCm || 175) / 100;
+    var headR = h * 0.072;
+    var body = new T.Mesh(new T.CylinderGeometry(h * 0.085, h * 0.11, h * 0.52, 10), mat);
+    body.position.y = h * 0.60;
+    var hips = new T.Mesh(new T.CylinderGeometry(h * 0.11, h * 0.09, h * 0.20, 10), mat);
+    hips.position.y = h * 0.32;
+    var head = new T.Mesh(new T.SphereGeometry(headR, 12, 10), skin);
+    head.position.y = h * 0.92;
+    var neck = new T.Mesh(new T.CylinderGeometry(h * 0.03, h * 0.03, h * 0.06, 8), skin);
+    neck.position.y = h * 0.86;
+    [-1, 1].forEach(function (sg) {
+      var leg = new T.Mesh(new T.CylinderGeometry(h * 0.045, h * 0.04, h * 0.42, 8), mat);
+      leg.position.set(sg * h * 0.05, h * 0.11, 0);
+      g.add(leg);
+      var arm = new T.Mesh(new T.CylinderGeometry(h * 0.032, h * 0.028, h * 0.40, 8), mat);
+      arm.position.set(sg * h * 0.12, h * 0.58, 0);
+      arm.rotation.z = sg * 0.09;
+      g.add(arm);
+    });
+    g.add(body); g.add(hips); g.add(head); g.add(neck);
+    var cv = document.createElement('canvas'); cv.width = 256; cv.height = 96;
+    var x = cv.getContext('2d');
+    x.fillStyle = 'rgba(9,42,33,.92)'; x.fillRect(0, 0, 256, 96);
+    x.strokeStyle = '#e3c766'; x.lineWidth = 6; x.strokeRect(3, 3, 250, 90);
+    x.fillStyle = '#ffd76a'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '700 54px system-ui,Arial';
+    x.fillText(hCm + ' cm', 128, 52);
+    var tex = srgb(new T.CanvasTexture(cv));
+    var sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.scale.set(0.62, 0.24, 1);
+    sp.position.y = h + 0.28;
+    g.add(sp);
+    g.userData.human = true;
+    return g;
+  }
+
+  function showHuman(on, hCm, x, z) {
+    if (human) { refs.root.remove(human); human = null; }
+    if (!on) return null;
+    human = makeHuman(hCm || 175);
+    human.position.set(x == null ? 1.9 : x, 0, z == null ? 1.2 : z);
+    refs.root.add(human);
+    return human;
   }
 
   /* ---------------- تطبيق الحالة على المشهد ---------------- */
@@ -459,6 +612,8 @@
 
   global.OFFICE = {
     PRODUCTS: PRODUCTS, P: P, ROOM: ROOM, M: M, build: build, apply: apply, make: make,
-    setLogo: setLogo, drawSign: drawSign, refs: refs, floorTexture: floorTexture
+    setLogo: setLogo, drawSign: drawSign, refs: refs, floorTexture: floorTexture,
+    setLayout: setLayout, LAYOUT_DEF: LAYOUT_DEF, TEMPLATES: TEMPLATES, IDS: IDS,
+    showHuman: showHuman, makeHuman: makeHuman
   };
 })(window);
